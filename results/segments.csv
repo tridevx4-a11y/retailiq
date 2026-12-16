@@ -1,0 +1,6 @@
+segment,customers,revenue,median_orders,profit,share_pct
+Active high spend,357,19786150,27.0,6110540,54.29
+First order,9,12550,1.0,2530,0.03
+Lapsed,301,2634850,4.0,871770,7.23
+Lapsed high spend,2,75550,20.0,25260,0.21
+Returning,767,13939350,10.0,4282420,38.24

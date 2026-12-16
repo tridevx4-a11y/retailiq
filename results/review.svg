@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="305" viewBox="0 0 960 305">
+<rect width="960" height="305" rx="14" fill="#091628"/>
+<g fill="#fdf2d5" font-family="Arial,sans-serif" font-size="21">
+<text x="42" y="47" letter-spacing="3" font-size="16">RETAILIQ   /   JULY – DECEMBER</text>
+<text x="914" y="47" text-anchor="end" fill="#aeccd8" font-size="17">INR millions · simulated</text>
+<g fill="#8ae1e3">
+<rect x="186" y="80" width="448.56" height="25" rx="4"/>
+<rect x="186" y="182" width="627.83" height="25" rx="4"/>
+</g>
+<g fill="#ffc368">
+<rect x="186" y="114" width="162.86" height="25" rx="4"/>
+<rect x="186" y="216" width="122.57" height="25" rx="4"/>
+</g>
+<text x="43" y="116">2024</text><text x="43" y="218">2025</text>
+<text x="650" y="100">8.31</text><text x="364" y="134">3.02</text>
+<text x="830" y="202">11.63</text><text x="324" y="236">2.27</text>
+<text x="186" y="279" fill="#8ae1e3" font-size="19">Revenue</text>
+<text x="324" y="279" fill="#ffc368" font-size="19">Gross profit</text>
+</g></svg>

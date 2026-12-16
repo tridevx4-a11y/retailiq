@@ -1,0 +1,6 @@
+-- Import build/orders.csv as orders. Add each measure separately.
+Revenue = SUM(orders[revenue])
+Gross Profit = SUM(orders[profit])
+Gross Margin = DIVIDE([Gross Profit], [Revenue])
+Order Count = DISTINCTCOUNT(orders[id])
+Average Basket = DIVIDE([Revenue], [Order Count])

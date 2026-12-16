@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetailIQ | Margin review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:5vw;max-width:1200px;background:#091628;color:#f9f3dc;font:16px system-ui}
+header,section,nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}
+h1{font:normal clamp(34px,5vw,60px) Georgia;margin:10px 0 25px}small,label,footer{color:#abccdc}
+small{letter-spacing:3px}select,article,main{background:#12263c;color:inherit;border:1px solid #2a435d;border-radius:10px;padding:18px}
+select{display:block;padding:10px;margin:6px 0 10px;font-size:16px}article{flex:1;min-width:170px}b{display:block;font-size:clamp(20px,2.3vw,31px);margin-top:10px}
+main{margin:22px 0}h2{font-size:19px}i{height:13px;display:block;border-radius:0 6px 6px 0;background:#85d9df}i+i{background:#ffc565;margin-top:4px}
+.row{display:grid;grid-template-columns:44px 1fr 75px;gap:12px;align-items:center;margin:23px 0}.row span:last-child{text-align:right}
+em{font-style:normal;color:#ffc565}strong{color:#85d9df}footer{line-height:1.6}
+</style>
+<small>RETAILIQ &nbsp; / &nbsp; FINANCE</small>
+<header><h1>Margin review</h1><nav>
+<label>Product<select id="product"></select></label><label>Region<select id="region"></select></label>
+<label>Period<select id="year"><option>2025</option><option>2024</option></select></label></nav></header>
+<section aria-live="polite" id="cards"></section>
+<main><h2>July – December &nbsp; / &nbsp; <strong>Revenue</strong> + <em>Gross profit</em></h2>
+<p>Each pair shares a scale. The figure on the right is gross margin.</p><div id="bars"></div></main>
+<footer>Synthetic orders · INR · Gross profit excludes overhead and logistics. Unknown groups orders with a missing region.</footer>
+<script>
+const data=DATA_HERE;
+const el=id=>document.getElementById(id);
+function filterOptions(id,index){
+  for(const v of ['All',...new Set(data.map(row=>row[index]))]) el(id).add(new Option(v,v));
+}
+function totals(year,product,region){
+  return ['07','08','09','10','11','12'].map(m=>{
+    const rows=data.filter(([date,p,r])=>date===year+'-'+m &&
+      (product==='All'||p===product) && (region==='All'||r===region));
+    return [3,4,5].map(i=>rows.reduce((sum,row)=>sum+row[i],0));
+  });
+}
+function render(){
+  const rows=totals(el('year').value,el('product').value,el('region').value);
+  const [orders,sales,profit]=[0,1,2].map(i=>rows.reduce((s,r)=>s+r[i],0));
+  const money=v=>'₹'+v.toLocaleString('en-IN');
+  const margin=(p,s)=>s?(100*p/s).toFixed(1)+'%':'—';
+  const kpi={'Orders':orders.toLocaleString(),'Revenue':money(sales),'Gross profit':money(profit),'Gross margin':margin(profit,sales)};
+  el('cards').innerHTML=Object.entries(kpi).map(([k,v])=>'<article>'+k+'<b>'+v+'</b></article>').join('');
+  const max=Math.max(1,...rows.map(r=>r[1]));
+  el('bars').innerHTML=rows.map(([,s,p],i)=>{
+    const bar=v=>'<i title="'+money(v)+'" style="width:'+100*v/max+'%"></i>';
+    return '<div class="row"><span>'+['Jul','Aug','Sep','Oct','Nov','Dec'][i]+'</span><div>'+bar(s)+bar(p)+'</div><span>'+margin(p,s)+'</span></div>';
+  }).join('');
+}
+filterOptions('product',1);
+filterOptions('region',2);
+document.querySelectorAll('select').forEach(s=>s.onchange=render);
+render();
+</script></html>
